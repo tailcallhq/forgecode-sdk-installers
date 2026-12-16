@@ -24,8 +24,7 @@ jobs:
   changes:
     name: Detect macOS Changes
     if: github.event_name == 'push'
-    runs-on:
-      - sccache
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
@@ -48,8 +47,7 @@ jobs:
   draft_release:
     name: Draft Release
     if: github.event_name != 'pull_request'
-    runs-on:
-      - sccache
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
